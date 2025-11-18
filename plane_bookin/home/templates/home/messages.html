@@ -1,0 +1,8 @@
+{% if messages %}
+    {%  for message in messages %}
+        {% if message.tags == 'info' %}
+             <h3 style="color:red">{{message}}</h3>
+        {% endif %}
+
+    {% endfor %}
+{%  endif %}

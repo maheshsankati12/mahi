@@ -1,0 +1,21 @@
+
+{% extends 'home/base.html' %}
+{% block body %}
+<div class ="container">
+{% include 'home/messages.html ' %}
+{% load crispy_forms_tags %}
+
+<form action="{% url 'home:booking' id  %}" method="post">
+    {% csrf_token %}
+    {{form|crispy}}
+
+    <br>
+    <input  class ="btn btn-primary " type="submit" value="submit">
+</form>
+</div>
+<script type="text/javascript">
+    document.getElementById('id_event_name').setAttribute("value","{{name}}")
+</script>
+    
+
+{% endblock %}
